@@ -1,0 +1,15 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <SelectDialog
+        id="departmentVHDialog"
+        title="{i18n>departmentVHTitle}"
+        items="{/Department}"
+        search=".onDepartmentVHSearch"
+        confirm=".onDepartmentVHConfirm"
+        cancel=".onDepartmentVHCancel">
+        <StandardListItem
+            title="{DepartmentId}"
+            description="{DepartmentName}" />
+    </SelectDialog>
+</core:FragmentDefinition>

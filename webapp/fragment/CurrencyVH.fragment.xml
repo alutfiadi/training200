@@ -1,0 +1,15 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <SelectDialog
+        id="currencyVHDialog"
+        title="{i18n>currencyVHTitle}"
+        items="{/ZVH_CURRENCY}"
+        search=".onCurrencyVHSearch"
+        confirm=".onCurrencyVHConfirm"
+        cancel=".onCurrencyVHCancel">
+        <StandardListItem
+            title="{currency}"
+            description="{longText}" />
+    </SelectDialog>
+</core:FragmentDefinition>

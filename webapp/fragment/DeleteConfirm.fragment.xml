@@ -1,0 +1,26 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Dialog
+        id="deleteConfirmDialog"
+        type="Message"
+        title="{i18n>deleteDialogTitle}"
+        state="Warning">
+        <content>
+            <Text text="{i18n>deleteDialogMessage}" />
+        </content>
+        <beginButton>
+            <Button
+                id="confirmDeleteBtn"
+                text="{i18n>delete}"
+                type="Emphasized"
+                press=".onConfirmDelete" />
+        </beginButton>
+        <endButton>
+            <Button
+                id="cancelDeleteBtn"
+                text="{i18n>cancel}"
+                press=".onCancelDelete" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

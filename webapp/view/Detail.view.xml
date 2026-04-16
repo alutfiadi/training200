@@ -1,0 +1,130 @@
+<mvc:View
+    controllerName="com.accenture.training200.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="pageDetail"
+        title="{view>/pageTitle}"
+        showNavButton="true"
+        navButtonPress=".onNavBack">
+
+        <headerContent>
+            <Button
+                id="editBtn"
+                text="{i18n>edit}"
+                type="Emphasized"
+                icon="sap-icon://edit"
+                press=".onEdit"
+                visible="{= !${view>/editMode} &amp;&amp; !${view>/createMode} }" />
+            <Button
+                id="saveBtn"
+                text="{i18n>save}"
+                type="Emphasized"
+                icon="sap-icon://save"
+                press=".onSave"
+                visible="{= ${view>/editMode} || ${view>/createMode} }" />
+            <Button
+                id="cancelBtn"
+                text="{i18n>cancel}"
+                press=".onCancel"
+                visible="{= ${view>/editMode} || ${view>/createMode} }" />
+        </headerContent>
+
+        <content>
+
+            <!-- Display Fragment — shown in view mode -->
+            <VBox visible="{= !${view>/editMode} &amp;&amp; !${view>/createMode} }">
+                <core:Fragment
+                    fragmentName="com.accenture.training200.fragment.DetailDisplay"
+                    type="XML" />
+            </VBox>
+
+            <!-- Edit / Create Fragment — shown in edit or create mode -->
+            <VBox visible="{= ${view>/editMode} || ${view>/createMode} }">
+                <core:Fragment
+                    fragmentName="com.accenture.training200.fragment.DetailEdit"
+                    type="XML" />
+            </VBox>
+
+            <!-- Audit Log — always display only, hidden in create mode -->
+            <f:Form
+                id="formAudit"
+                editable="false"
+                visible="{= !${view>/createMode} }"
+                class="sapUiMediumMarginBeginEnd sapUiMediumMarginBottom">
+                <f:layout>
+                    <f:ResponsiveGridLayout
+                        labelSpanXL="4"
+                        labelSpanL="4"
+                        labelSpanM="4"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        columnsXL="2"
+                        columnsL="2"
+                        columnsM="1" />
+                </f:layout>
+                <f:formContainers>
+                    <f:FormContainer title="{i18n>auditLog}">
+                        <f:formElements>
+
+                            <f:FormElement>
+                                <f:label>
+                                    <Label id="lblCreatedBy" text="{i18n>createdBy}" />
+                                </f:label>
+                                <f:fields>
+                                    <Text id="txtCreatedBy" text="{CreatedBy}" />
+                                </f:fields>
+                            </f:FormElement>
+
+                            <f:FormElement>
+                                <f:label>
+                                    <Label id="lblCreatedDate" text="{i18n>createdDate}" />
+                                </f:label>
+                                <f:fields>
+                                    <Text id="txtCreatedDate" text="{CreatedDate}" />
+                                </f:fields>
+                            </f:FormElement>
+
+                            <f:FormElement>
+                                <f:label>
+                                    <Label id="lblModifiedBy" text="{i18n>modifiedBy}" />
+                                </f:label>
+                                <f:fields>
+                                    <Text id="txtModifiedBy" text="{ModifiedBy}" />
+                                </f:fields>
+                            </f:FormElement>
+
+                            <f:FormElement>
+                                <f:label>
+                                    <Label id="lblModifiedDate" text="{i18n>modifiedDate}" />
+                                </f:label>
+                                <f:fields>
+                                    <Text id="txtModifiedDate" text="{ModifiedDate}" />
+                                </f:fields>
+                            </f:FormElement>
+
+                        </f:formElements>
+                    </f:FormContainer>
+                </f:formContainers>
+            </f:Form>
+
+        </content>
+
+        <footer>
+            <OverflowToolbar>
+                <Button
+                    id="msgPopoverBtn"
+                    type="Reject"
+                    icon="sap-icon://message-popup"
+                    text="{view>/messageCount} Error(s)"
+                    press=".onMessagePopoverPress"
+                    visible="{= ${view>/messageCount} > 0}" />
+                <ToolbarSpacer />
+            </OverflowToolbar>
+        </footer>
+
+    </Page>
+</mvc:View>
